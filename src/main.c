@@ -2,25 +2,33 @@
 #include "allocator.h"
 
 int main(void) {
-    heap_init(1024 * 1024);
+    if (heap_init(1024 * 1024) != 0) {
+        return 1;
+    }
 
     void *a = my_malloc(100);
     void *b = my_malloc(200);
     void *c = my_malloc(300);
+    void *d = my_malloc(400);
+
+    printf("===== INITIAL FRAGMENTATION =====\n");
+    print_fragmentation_stats();
 
     my_free(a);
     my_free(c);
 
-    printf("===== FREE LIST BEFORE BEST FIT =====\n");
+    printf("\n===== AFTER FREEING A AND C =====\n");
     print_free_list();
+    print_fragmentation_stats();
 
-    void *d = my_malloc_best_fit(250);
+    my_free(b);
+    my_free(d);
 
-    printf("\nBest Fit allocated address: %p\n", d);
-
-    printf("\n===== FREE LIST AFTER BEST FIT =====\n");
+    printf("\n===== AFTER FREEING EVERYTHING =====\n");
     print_free_list();
+    print_fragmentation_stats();
 
     heap_destroy();
+
     return 0;
 }

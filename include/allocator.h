@@ -18,5 +18,6 @@ Block *get_free_list(void);
 void my_free(void *ptr);
 void coalesce(void);
 void *my_malloc_best_fit(size_t size);
+void print_fragmentation_stats(void);
 
 #endif
