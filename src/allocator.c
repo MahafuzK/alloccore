@@ -1,12 +1,34 @@
 #include "allocator.h"
 
+#include "allocator.h"
+
 void *my_malloc(size_t size) {
+
+    if (size == 0) {
+        return NULL;
+    }
+
     Block *current = get_free_list();
 
     while (current != NULL) {
 
         if (current->is_free && current->size >= size) {
+
+            // Split the block if enough space is available
+            if (current->size >= size + sizeof(Block) + 1) {
+
+                Block *new_block = (Block *)((char *)(current + 1) + size);
+
+                new_block->size = current->size - size - sizeof(Block);
+                new_block->is_free = 1;
+                new_block->next = current->next;
+
+                current->size = size;
+                current->next = new_block;
+            }
+
             current->is_free = 0;
+
             return (void *)(current + 1);
         }
 
