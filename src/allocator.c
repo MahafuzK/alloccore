@@ -1,10 +1,18 @@
 #include "allocator.h"
 
+#define ALIGNMENT 8
+
+size_t align_size(size_t size) {
+    return (size + ALIGNMENT - 1) & ~(ALIGNMENT - 1);
+}
+
 void *my_malloc(size_t size) {
 
     if (size == 0) {
         return NULL;
     }
+
+    size = align_size(size);
 
     Block *current = get_free_list();
 
@@ -13,7 +21,7 @@ void *my_malloc(size_t size) {
         if (current->is_free && current->size >= size) {
 
             // Split the block if enough space is available
-            if (current->size >= size + sizeof(Block) + 1) {
+            if (current->size >= size + sizeof(Block) + ALIGNMENT) {
 
                 Block *new_block = (Block *)((char *)(current + 1) + size);
 
@@ -37,16 +45,19 @@ void *my_malloc(size_t size) {
 }
 
 void my_free(void *ptr) {
+
     if (ptr == NULL) {
         return;
     }
 
     Block *block = (Block *)ptr - 1;
+
     block->is_free = 1;
+
     coalesce();
 }
 
-void coalesce() {
+void coalesce(void) {
 
     Block *current = get_free_list();
 
