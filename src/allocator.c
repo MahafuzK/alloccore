@@ -74,3 +74,47 @@ void coalesce(void) {
         }
     }
 }
+
+void *my_malloc_best_fit(size_t size) {
+    if (size == 0) {
+        return NULL;
+    }
+
+    size = align_size(size);
+
+    Block *current = get_free_list();
+    Block *best = NULL;
+
+    // Find the smallest suitable free block
+    while (current != NULL) {
+        if (current->is_free && current->size >= size) {
+            if (best == NULL || current->size < best->size) {
+                best = current;
+            }
+        }
+
+        current = current->next;
+    }
+
+    // No suitable block found
+    if (best == NULL) {
+        return NULL;
+    }
+
+    // Split the selected block if possible
+    if (best->size >= size + sizeof(Block) + ALIGNMENT) {
+        Block *new_block =
+            (Block *)((char *)(best + 1) + size);
+
+        new_block->size = best->size - size - sizeof(Block);
+        new_block->is_free = 1;
+        new_block->next = best->next;
+
+        best->size = size;
+        best->next = new_block;
+    }
+
+    best->is_free = 0;
+
+    return (void *)(best + 1);
+}
