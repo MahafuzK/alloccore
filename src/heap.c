@@ -60,3 +60,7 @@ void print_free_list(void) {
         current = current->next;
     }
 }
+
+Block *get_free_list(void) {
+    return free_list;
+}

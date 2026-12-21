@@ -7,11 +7,25 @@ int main() {
 
         printf("Heap initialized successfully!\n");
 
-        print_heap_info();
+        int *arr = (int *)my_malloc(5 * sizeof(int));
+
+
+        if (arr != NULL) {
+            printf("Memory allocated successfully!\n");
+            printf("Address: %p\n", (void *)arr);
+        }
+
+        my_free(NULL);
+printf("NULL free test passed!\n");
+        my_free(arr);
+        printf("Memory freed successfully!\n");
+        print_free_list();
+
+        int *arr2 = my_malloc(10 * sizeof(int));
+
+        printf("New allocation: %p\n", (void *)arr2);
     }
 
-    print_free_list();
-    
     heap_destroy();
 
     printf("Heap destroyed!\n");
