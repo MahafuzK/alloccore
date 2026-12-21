@@ -1,7 +1,5 @@
 #include "allocator.h"
 
-#include "allocator.h"
-
 void *my_malloc(size_t size) {
 
     if (size == 0) {
@@ -45,4 +43,23 @@ void my_free(void *ptr) {
 
     Block *block = (Block *)ptr - 1;
     block->is_free = 1;
+    coalesce();
+}
+
+void coalesce() {
+
+    Block *current = get_free_list();
+
+    while (current != NULL && current->next != NULL) {
+
+        if (current->is_free && current->next->is_free) {
+
+            current->size += sizeof(Block) + current->next->size;
+
+            current->next = current->next->next;
+
+        } else {
+            current = current->next;
+        }
+    }
 }

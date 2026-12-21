@@ -10,21 +10,21 @@ int main() {
 
     printf("Heap initialized successfully!\n\n");
 
-    // First allocation: 20 bytes
-    int *arr1 = (int *)my_malloc(5 * sizeof(int));
-
-    // Second allocation: 40 bytes
-    int *arr2 = (int *)my_malloc(10 * sizeof(int));
+    // Allocate two blocks
+    int *arr1 = (int *)my_malloc(20);
+    int *arr2 = (int *)my_malloc(40);
 
     printf("First allocation:  %p\n", (void *)arr1);
     printf("Second allocation: %p\n", (void *)arr2);
 
-    my_free(arr1);
-
-    printf("\nAfter freeing arr1:\n");
+    printf("\nBefore freeing:\n");
     print_free_list();
 
-    printf("\nFree List / Block Information:\n");
+    // Free both blocks
+    my_free(arr1);
+    // my_free(arr2);
+
+    printf("\nAfter freeing and coalescing:\n");
     print_free_list();
 
     heap_destroy();

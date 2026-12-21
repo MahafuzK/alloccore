@@ -16,4 +16,5 @@ void print_free_list(void);
 void *my_malloc(size_t size);
 Block *get_free_list(void);
 void my_free(void *ptr);
+void coalesce(void);
 #endif
