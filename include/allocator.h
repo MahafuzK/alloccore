@@ -3,7 +3,14 @@
 
 #include <stddef.h>
 
+typedef struct Block {
+    size_t size;
+    int is_free;
+    struct Block *next;
+} Block;
+
 int heap_init(size_t size);
 void heap_destroy(void);
-
+void print_heap_info(void);
+void print_free_list(void);
 #endif
