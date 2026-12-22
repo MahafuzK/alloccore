@@ -1,3 +1,8 @@
+# Compiled binaries
 allocator
-*.o
+benchmark
+benchmark_mixed
+test_allocator
+
+# macOS
 .DS_Store
